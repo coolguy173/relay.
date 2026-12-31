@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>relay.</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css?v=1">
+</head>
+<body>
+<div id="app" class="shell">
+
+  <section id="screen-auth" class="screen auth-screen">
+    <div class="brand-block">
+      <div class="brand">relay<span>.</span></div>
+      <p class="tagline">A simpler way to talk.</p>
+    </div>
+
+    <div class="panel auth-panel">
+      <h1 id="auth-title" class="panel-title">Welcome back.</h1>
+      <form id="auth-form" action="#" novalidate autocomplete="on">
+        <div class="field">
+          <label class="sr-only" for="auth-username">Username</label>
+          <input id="auth-username" name="username" type="text" placeholder="Username" maxlength="21" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label class="sr-only" for="auth-password">Password</label>
+          <input id="auth-password" name="password" type="password" placeholder="Password" maxlength="128" autocomplete="current-password">
+        </div>
+        <p id="auth-hint" class="hint auth-hint" hidden>3-20 characters. Letters, numbers and underscores.</p>
+        <div id="auth-error" class="notice error" role="alert" hidden></div>
+        <button id="auth-submit" type="submit" class="btn-primary">Log in</button>
+      </form>
+      <p class="auth-switch"><a id="auth-switch" href="#register">Create an account</a></p>
+    </div>
+
+    <p class="auth-note">No email. No phone. Just a username.</p>
+  </section>
+
+  <section id="screen-home" class="screen" hidden>
+    <div class="topbar">
+      <div class="topbar-left"><span class="brand brand-small">relay<span>.</span></span></div>
+      <div class="topbar-right">
+        <span id="home-user" class="topbar-user"></span>
+        <button id="open-settings" type="button" class="link-btn">Settings</button>
+      </div>
+    </div>
+
+    <div class="panel find-panel">
+      <h2 class="panel-title">Find someone</h2>
+      <form id="search-form" class="search-form" action="#" novalidate>
+        <label class="sr-only" for="search-input">Username</label>
+        <input id="search-input" type="text" placeholder="@username" maxlength="21" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button id="search-btn" type="submit" class="text-btn">Search</button>
+      </form>
+      <div id="search-result" class="search-result" hidden></div>
+      <p class="hint">Search for someone using their exact username.</p>
+    </div>
+
+    <div class="panel messages-panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Messages</h2>
+        <button id="refresh-convs" type="button" class="icon-btn refresh-btn" title="Refresh conversations" aria-label="Refresh conversations">&#8635;</button>
+      </div>
+      <div id="conv-error" class="notice error" role="alert" hidden></div>
+      <p id="conv-loading" class="empty" hidden>Loading conversations...</p>
+      <ul id="conv-list" class="conv-list"></ul>
+      <p id="conv-empty" class="empty" hidden>No conversations yet. Find someone above to start one.</p>
+    </div>
+  </section>
+
+  <section id="screen-chat" class="screen" hidden>
+    <div class="panel chat-panel">
+      <div class="chat-head">
+        <button id="chat-back" type="button" class="icon-btn back-btn" title="Back to conversations" aria-label="Back to conversations">&larr;</button>
+        <h2 id="chat-name" class="chat-name"></h2>
+        <div class="chat-menu-wrap">
+          <button id="chat-more" type="button" class="icon-btn" title="Conversation options" aria-label="Conversation options" aria-expanded="false">&#8943;</button>
+          <div id="chat-menu" class="menu" hidden>
+            <button id="chat-block" type="button" class="menu-item">Block user</button>
+            <button id="chat-report-open" type="button" class="menu-item">Report user</button>
+          </div>
+        </div>
+      </div>
+      <div id="chat-status" class="chat-status" role="status"></div>
+      <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+      <div id="chat-banner" class="chat-banner" hidden></div>
+      <form id="chat-form" class="composer" action="#" novalidate>
+        <label class="sr-only" for="chat-input">Message</label>
+        <input id="chat-input" type="text" placeholder="Write a message..." maxlength="2000" autocomplete="off" autocapitalize="sentences" spellcheck="true">
+        <button id="chat-send" type="submit" class="send-btn" title="Send message" aria-label="Send message">&#10148;</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="screen-settings" class="screen" hidden>
+    <div class="topbar">
+      <div class="topbar-left">
+        <button id="settings-back" type="button" class="back-link" title="Back to conversations">&larr; Back</button>
+      </div>
+      <div class="topbar-right"><span class="brand brand-small">relay<span>.</span></span></div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">Account</h2>
+      <p class="settings-line">Signed in as <strong id="settings-username"></strong></p>
+      <button id="logout-btn" type="button" class="btn-secondary">Log out</button>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">Change password</h2>
+      <form id="password-form" action="#" novalidate>
+        <div class="field">
+          <label for="pw-current">Current password</label>
+          <input id="pw-current" type="password" maxlength="128" autocomplete="current-password">
+        </div>
+        <div class="field">
+          <label for="pw-new">New password</label>
+          <input id="pw-new" type="password" maxlength="128" autocomplete="new-password">
+        </div>
+        <p class="hint field-hint">At least 8 characters. Changing it signs out other devices.</p>
+        <div id="pw-notice" class="notice" role="alert" hidden></div>
+        <button id="pw-submit" type="submit" class="btn-primary">Update password</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">Blocked users</h2>
+      <p id="blocked-loading" class="empty" hidden>Loading...</p>
+      <ul id="blocked-list" class="blocked-list"></ul>
+      <p id="blocked-empty" class="empty" hidden>You have not blocked anyone.</p>
+    </div>
+  </section>
+
+</div>
+
+<div id="overlay" class="overlay" hidden>
+  <div class="panel dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+    <h2 id="dialog-title" class="panel-title">Report user</h2>
+    <p id="report-context" class="dialog-context"></p>
+    <form id="report-form" action="#" novalidate>
+      <div class="field">
+        <label for="report-reason">Reason</label>
+        <select id="report-reason">
+          <option value="spam">Spam</option>
+          <option value="harassment">Harassment or abuse</option>
+          <option value="impersonation">Impersonation</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="report-details">Details (optional)</label>
+        <textarea id="report-details" rows="3" maxlength="500" placeholder="What happened?"></textarea>
+      </div>
+      <div id="report-error" class="notice error" role="alert" hidden></div>
+      <div class="dialog-actions">
+        <button id="report-cancel" type="button" class="btn-secondary">Cancel</button>
+        <button id="report-submit" type="submit" class="btn-primary">Send report</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden><span id="toast-text" class="toast-box"></span></div>
+
+<script src="/app.js?v=1"></script>
+</body>
+</html>
